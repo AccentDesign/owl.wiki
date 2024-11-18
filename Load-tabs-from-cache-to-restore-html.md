@@ -14,8 +14,8 @@ func tab(name, url string, selected bool) templ.Attributes {
 		"hx-get":                    string(templ.URL(url)),
 		"hx-target":                 ".owl-tabs-content",
 		"hx-swap":                   "outerHTML",
-		"hx-on:htmx:before-request": "owlTabBeforeRequest(event)",
-		"hx-on:htmx:after-request":  "owlTabAfterRequest(event)",
+		"hx-on:htmx-before-request": "owlTabBeforeRequest(event)",
+		"hx-on:htmx-after-on-load":  "owlTabAfterOnLoad(event)",
 	}
 }
 
@@ -50,7 +50,7 @@ templ Tabs() {
 			        }
 			    }
 
-                function owlTabAfterRequest(event) {
+                function owlTabAfterOnLoad(event) {
 			         console.log(event);
                      const tabs = event.target.closest(".owl-tabs");
                      const current = tabs.querySelector("[aria-selected=true]");
