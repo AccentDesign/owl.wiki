@@ -1,4 +1,4 @@
-```go
+```
 package examples
 
 var tabsLoadHandle = templ.NewOnceHandle()
@@ -7,15 +7,15 @@ var tabsStyles = []string{"typography.css", "tab.css"}
 
 func tab(name, url string, selected bool) templ.Attributes {
 	return templ.Attributes{
-	    "data-tab":                     name,
-		"class":                        "owl-tabs-trigger",
-		"role":                         "tab",
-		"aria-selected":                templ.KeyValue[string, bool]{Key: "true", Value: selected},
-		"hx-get":                       string(templ.URL(url)),
-		"hx-target":                    ".owl-tabs-content",
-		"hx-swap":                      "outerHTML",
-		"hx-on:htmx:before-request":    "owlTabBeforeRequest(event)",
-        "hx-on:htmx:after-request":     "owlTabAfterRequest(event)",
+		"data-tab":                  name,
+		"class":                     "owl-tabs-trigger",
+		"role":                      "tab",
+		"aria-selected":             templ.KeyValue[string, bool]{Key: "true", Value: selected},
+		"hx-get":                    string(templ.URL(url)),
+		"hx-target":                 ".owl-tabs-content",
+		"hx-swap":                   "outerHTML",
+		"hx-on:htmx:before-request": "owlTabBeforeRequest(event)",
+		"hx-on:htmx:after-request":  "owlTabAfterRequest(event)",
 	}
 }
 
@@ -31,8 +31,8 @@ templ Tabs() {
                     has: function(key) { return this.data.hasOwnProperty(key); },
                 };
 
-			    function owlTabBeforeRequest(event) {
-			        console.log(event);
+                function owlTabBeforeRequest(event) {
+                    console.log(event);
 			        const tabs = event.target.closest(".owl-tabs");
                     const current = tabs.querySelector("[aria-selected=true]");
 			        const content = tabs.querySelector(".owl-tabs-content");
@@ -85,5 +85,4 @@ templ TabContentPassword() {
 		<p class="owl-p">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
 	</div>
 }
-
 ```
